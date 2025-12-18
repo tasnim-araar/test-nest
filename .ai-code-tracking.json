@@ -1,0 +1,187 @@
+{
+  "version": "1.0",
+  "records": [
+    {
+      "filePath": "C:/Users/lenovo/test-nest-projet/src/main.ts",
+      "timestamp": 1766005035134,
+      "startOffset": 86,
+      "endOffset": 134,
+      "codeContent": "import { ValidationPipe } from \u0027@nestjs/common\u0027;",
+      "aiProbability": 90,
+      "aiTool": "AI Assistant",
+      "detectionMethod": "REALTIME_SPEED_ANALYSIS",
+      "lineCount": 1
+    },
+    {
+      "filePath": "C:/Users/lenovo/test-nest-projet/src/app.module.ts",
+      "timestamp": 1766046086419,
+      "startOffset": 163,
+      "endOffset": 377,
+      "codeContent": "TypeOrmModule.forRoot({\n      type: \u0027mongodb\u0027,\n      host: \u0027localhost\u0027,\n      port: 27017,\n      database: \u0027atelier_nest_db\u0027,\n      synchronize: true,\n      useUnifiedTopology: true,\n      entities: [User],\n    }),",
+      "aiProbability": 95,
+      "aiTool": "AI Assistant",
+      "detectionMethod": "REALTIME_SPEED_ANALYSIS",
+      "lineCount": 9
+    },
+    {
+      "filePath": "C:/Users/lenovo/test-nest-projet/src/app.module.ts",
+      "timestamp": 1766052209253,
+      "startOffset": 184,
+      "endOffset": 468,
+      "codeContent": "import { UsersModule } from \u0027./users/users.module\u0027;\n\n@Module({\n  imports: [\n    TypeOrmModule.forRoot({\n      type: \u0027mongodb\u0027,\n      host: \u0027localhost\u0027,\n      port: 27017,\n      database: \u0027atelier_nest_db\u0027,\n      synchronize: true,\n      autoLoadEntities: true,\n    }),\n    UsersModule",
+      "aiProbability": 90,
+      "aiTool": "AI Assistant",
+      "detectionMethod": "REALTIME_SPEED_ANALYSIS",
+      "lineCount": 13
+    },
+    {
+      "filePath": "C:/Users/lenovo/test-nest-projet/src/users/users.module.ts",
+      "timestamp": 1766052238887,
+      "startOffset": 89,
+      "endOffset": 214,
+      "codeContent": "import { UsersController } from \u0027./users.controller\u0027;\n\n@Module({\n  providers: [UsersService],\n  controllers: [UsersController",
+      "aiProbability": 90,
+      "aiTool": "AI Assistant",
+      "detectionMethod": "REALTIME_SPEED_ANALYSIS",
+      "lineCount": 5
+    },
+    {
+      "filePath": "C:/Users/lenovo/test-nest-projet/src/users/dto/create-user.dto/create-user.dto.ts",
+      "timestamp": 1766052286068,
+      "startOffset": 0,
+      "endOffset": 192,
+      "codeContent": "import { IsString, IsNotEmpty, IsEmail } from \u0027class-validator\u0027;\n\nexport class CreateUserDto {\n  @IsString()\n  @IsNotEmpty()\n  username: string;\n\n  @IsEmail()\n  @IsNotEmpty()\n  email: string;\n",
+      "aiProbability": 95,
+      "aiTool": "AI Assistant",
+      "detectionMethod": "REALTIME_SPEED_ANALYSIS",
+      "lineCount": 11
+    },
+    {
+      "filePath": "C:/Users/lenovo/test-nest-projet/src/employee/employee.module.ts",
+      "timestamp": 1766052430836,
+      "startOffset": 95,
+      "endOffset": 232,
+      "codeContent": "import { EmployeeController } from \u0027./employee.controller\u0027;\n\n@Module({\n  providers: [EmployeeService],\n  controllers: [EmployeeController",
+      "aiProbability": 90,
+      "aiTool": "AI Assistant",
+      "detectionMethod": "REALTIME_SPEED_ANALYSIS",
+      "lineCount": 5
+    },
+    {
+      "filePath": "C:/Users/lenovo/test-nest-projet/src/employee/entities/employee.entity.ts",
+      "timestamp": 1766052463709,
+      "startOffset": 0,
+      "endOffset": 264,
+      "codeContent": "import { Entity, ObjectIdColumn, Column } from \u0027typeorm\u0027;\nimport { ObjectId } from \u0027mongodb\u0027;\n\n@Entity()\nexport class Employee {\n  @ObjectIdColumn()\n  id: ObjectId;\n\n  @Column()\n  startTime: Date;\n\n  @Column()\n  endTime: Date;\n\n  @Column()\n  hourlyRate: number;\n}\n",
+      "aiProbability": 95,
+      "aiTool": "AI Assistant",
+      "detectionMethod": "REALTIME_SPEED_ANALYSIS",
+      "lineCount": 18
+    },
+    {
+      "filePath": "C:/Users/lenovo/test-nest-projet/src/employee/dto/create-employee.dto.ts",
+      "timestamp": 1766052582526,
+      "startOffset": 0,
+      "endOffset": 206,
+      "codeContent": "import { IsNotEmpty, IsDate, IsNumber } from \u0027class-validator\u0027;\n\nexport class CreateEmployeeDto {\n  @IsNotEmpty()\n  startTime: Date;\n\n  @IsNotEmpty()\n  endTime: Date;\n\n  @IsNumber()\n  hourlyRate: number;\n}\n",
+      "aiProbability": 95,
+      "aiTool": "AI Assistant",
+      "detectionMethod": "REALTIME_SPEED_ANALYSIS",
+      "lineCount": 13
+    },
+    {
+      "filePath": "C:/Users/lenovo/test-nest-projet/src/employee/employee.service.ts",
+      "timestamp": 1766052622517,
+      "startOffset": 19,
+      "endOffset": 2153,
+      "codeContent": ", BadRequestException } from \u0027@nestjs/common\u0027;\nimport { InjectRepository } from \u0027@nestjs/typeorm\u0027;\nimport { Repository } from \u0027typeorm\u0027;\nimport { Employee } from \u0027./entities/employee.entity\u0027;\nimport { CreateEmployeeDto } from \u0027./dto/create-employee.dto\u0027;\nimport { ObjectId } from \u0027mongodb\u0027;\n\n@Injectable()\nexport class EmployeeService {\n  constructor(\n    @InjectRepository(Employee)\n    private readonly employeeRepository: Repository\u003cEmployee\u003e,\n  ) {}\n\n  async create(createEmployeeDto: CreateEmployeeDto): Promise\u003cEmployee\u003e {\n    if (createEmployeeDto.startTime \u003e\u003d createEmployeeDto.endTime) {\n      throw new BadRequestException(\u0027Start time must be before end time\u0027);\n    }\n    const employee \u003d this.employeeRepository.create(createEmployeeDto);\n    return this.employeeRepository.save(employee);\n  }\n\n  findAll(): Promise\u003cEmployee[]\u003e {\n    return this.employeeRepository.find();\n  }\n\n  findOne(id: string): Promise\u003cEmployee\u003e {\n    return this.employeeRepository.findOneBy({ id: new ObjectId(id) });\n  }\n\n  async update(id: string, updateData: Partial\u003cCreateEmployeeDto\u003e) {\n    const employee \u003d await this.findOne(id);\n    if (!employee) throw new BadRequestException(\u0027Employee not found\u0027);\n    if (updateData.startTime \u0026\u0026 updateData.endTime \u0026\u0026 updateData.startTime \u003e\u003d updateData.endTime) {\n      throw new BadRequestException(\u0027Start time must be before end time\u0027);\n    }\n    return this.employeeRepository.update({ id: new ObjectId(id) }, updateData);\n  }\n\n  async remove(id: string) {\n    return this.employeeRepository.delete({ id: new ObjectId(id) });\n  }\n\n  async calculateWorkedHours(id: string): Promise\u003cnumber\u003e {\n    const employee \u003d await this.findOne(id);\n    const diffMs \u003d employee.endTime.getTime() - employee.startTime.getTime();\n    return diffMs / (1000 * 60 * 60); // heures\n  }\n\n  async calculateSalary(id: string): Promise\u003cnumber\u003e {\n    const hours \u003d await this.calculateWorkedHours(id);\n    const employee \u003d await this.findOne(id);\n    return hours * employee.hourlyRate;\n  }\n\n  async calculateTax(id: string): Promise\u003cnumber\u003e {\n    const salary \u003d await this.calculateSalary(id);\n    return salary * 0.09;\n  }\n",
+      "aiProbability": 95,
+      "aiTool": "AI Assistant",
+      "detectionMethod": "REALTIME_SPEED_ANALYSIS",
+      "lineCount": 60
+    },
+    {
+      "filePath": "C:/Users/lenovo/test-nest-projet/src/employee/employee.controller.ts",
+      "timestamp": 1766052637418,
+      "startOffset": 19,
+      "endOffset": 1269,
+      "codeContent": ", Get, Post, Put, Delete, Param, Body } from \u0027@nestjs/common\u0027;\nimport { EmployeeService } from \u0027./employee.service\u0027;\nimport { CreateEmployeeDto } from \u0027./dto/create-employee.dto\u0027;\n\n@Controller(\u0027employee\u0027)\nexport class EmployeeController {\n  constructor(private readonly employeeService: EmployeeService) {}\n\n  @Post()\n  create(@Body() createEmployeeDto: CreateEmployeeDto) {\n    return this.employeeService.create(createEmployeeDto);\n  }\n\n  @Get()\n  findAll() {\n    return this.employeeService.findAll();\n  }\n\n  @Get(\u0027:id\u0027)\n  findOne(@Param(\u0027id\u0027) id: string) {\n    return this.employeeService.findOne(id);\n  }\n\n  @Put(\u0027:id\u0027)\n  update(@Param(\u0027id\u0027) id: string, @Body() updateData: Partial\u003cCreateEmployeeDto\u003e) {\n    return this.employeeService.update(id, updateData);\n  }\n\n  @Delete(\u0027:id\u0027)\n  remove(@Param(\u0027id\u0027) id: string) {\n    return this.employeeService.remove(id);\n  }\n\n  @Get(\u0027:id/worked-hours\u0027)\n  calculateWorkedHours(@Param(\u0027id\u0027) id: string) {\n    return this.employeeService.calculateWorkedHours(id);\n  }\n\n  @Get(\u0027:id/salary\u0027)\n  calculateSalary(@Param(\u0027id\u0027) id: string) {\n    return this.employeeService.calculateSalary(id);\n  }\n\n  @Get(\u0027:id/tax\u0027)\n  calculateTax(@Param(\u0027id\u0027) id: string) {\n    return this.employeeService.calculateTax(id);\n  }\n",
+      "aiProbability": 95,
+      "aiTool": "AI Assistant",
+      "detectionMethod": "REALTIME_SPEED_ANALYSIS",
+      "lineCount": 48
+    },
+    {
+      "filePath": "C:/Users/lenovo/test-nest-projet/src/employee/employee.service.ts",
+      "timestamp": 1766053263558,
+      "startOffset": 40,
+      "endOffset": 2718,
+      "codeContent": ", NotFoundException } from \u0027@nestjs/common\u0027;\nimport { InjectRepository } from \u0027@nestjs/typeorm\u0027;\nimport { Repository } from \u0027typeorm\u0027;\nimport { Employee } from \u0027./entities/employee.entity\u0027;\nimport { CreateEmployeeDto } from \u0027./dto/create-employee.dto\u0027;\nimport { ObjectId } from \u0027mongodb\u0027;\n\n@Injectable()\nexport class EmployeeService {\n  constructor(\n    @InjectRepository(Employee)\n    private readonly employeeRepository: Repository\u003cEmployee\u003e,\n  ) {}\n\n  // Créer un employé\n  async create(createEmployeeDto: CreateEmployeeDto): Promise\u003cEmployee\u003e {\n    if (createEmployeeDto.startTime \u003e\u003d createEmployeeDto.endTime) {\n      throw new BadRequestException(\u0027Start time must be before end time\u0027);\n    }\n    const employee \u003d this.employeeRepository.create(createEmployeeDto);\n    return this.employeeRepository.save(employee);\n  }\n\n  // Récupérer tous les employés\n  findAll(): Promise\u003cEmployee[]\u003e {\n    return this.employeeRepository.find();\n  }\n\n  // Récupérer un employé par ID\n  async findOne(id: string): Promise\u003cEmployee\u003e {\n    const employee \u003d await this.employeeRepository.findOneBy({ _id: new ObjectId(id) });\n    if (!employee) throw new NotFoundException(`Employee with ID ${id} not found`);\n    return employee;\n  }\n\n  // Mettre à jour un employé\n  async update(id: string, updateData: Partial\u003cCreateEmployeeDto\u003e): Promise\u003cEmployee\u003e {\n    const employee \u003d await this.findOne(id);\n\n    if (updateData.startTime \u0026\u0026 updateData.endTime \u0026\u0026 updateData.startTime \u003e\u003d updateData.endTime) {\n      throw new BadRequestException(\u0027Start time must be before end time\u0027);\n    }\n\n    await this.employeeRepository.update({ _id: new ObjectId(id) }, updateData);\n    return this.findOne(id); // retourne l’employé mis à jour\n  }\n\n  // Supprimer un employé\n  async remove(id: string): Promise\u003cvoid\u003e {\n    const result \u003d await this.employeeRepository.delete({ _id: new ObjectId(id) });\n    if (result.affected \u003d\u003d\u003d 0) {\n      throw new NotFoundException(`Employee with ID ${id} not found`);\n    }\n  }\n\n  // Calculer le nombre d’heures travaillées\n  async calculateWorkedHours(id: string): Promise\u003cnumber\u003e {\n    const employee \u003d await this.findOne(id);\n    const diffMs \u003d employee.endTime.getTime() - employee.startTime.getTime();\n    return diffMs / (1000 * 60 * 60); // conversion en heures\n  }\n\n  // Calculer le salaire\n  async calculateSalary(id: string): Promise\u003cnumber\u003e {\n    const hours \u003d await this.calculateWorkedHours(id);\n    const employee \u003d await this.findOne(id);\n    return hours * employee.hourlyRate;\n  }\n\n  // Calculer l’impôt à payer\n  async calculateTax(id: string): Promise\u003cnumber\u003e {\n    const salary \u003d await this.calculateSalary(id);\n    return salary * 0.09; // 9% d’impôt",
+      "aiProbability": 95,
+      "aiTool": "AI Assistant",
+      "detectionMethod": "REALTIME_SPEED_ANALYSIS",
+      "lineCount": 73
+    },
+    {
+      "filePath": "C:/Users/lenovo/test-nest-projet/src/employee/employee.service.ts",
+      "timestamp": 1766053279005,
+      "startOffset": 1145,
+      "endOffset": 3870,
+      "codeContent": "import { Injectable, BadRequestException, NotFoundException } from \u0027@nestjs/common\u0027;\nimport { InjectRepository } from \u0027@nestjs/typeorm\u0027;\nimport { Repository } from \u0027typeorm\u0027;\nimport { Employee } from \u0027./entities/employee.entity\u0027;\nimport { CreateEmployeeDto } from \u0027./dto/create-employee.dto\u0027;\nimport { ObjectId } from \u0027mongodb\u0027;\n\n@Injectable()\nexport class EmployeeService {\n  constructor(\n    @InjectRepository(Employee)\n    private readonly employeeRepository: Repository\u003cEmployee\u003e,\n  ) {}\n\n  // Créer un employé\n  async create(createEmployeeDto: CreateEmployeeDto): Promise\u003cEmployee\u003e {\n    if (createEmployeeDto.startTime \u003e\u003d createEmployeeDto.endTime) {\n      throw new BadRequestException(\u0027Start time must be before end time\u0027);\n    }\n    const employee \u003d this.employeeRepository.create(createEmployeeDto);\n    return this.employeeRepository.save(employee);\n  }\n\n  // Récupérer tous les employés\n  findAll(): Promise\u003cEmployee[]\u003e {\n    return this.employeeRepository.find();\n  }\n\n  // Récupérer un employé par ID\n  async findOne(id: string): Promise\u003cEmployee\u003e {\n    const employee \u003d await this.employeeRepository.findOneBy({ _id: new ObjectId(id) });\n    if (!employee) throw new NotFoundException(`Employee with ID ${id} not found`);\n    return employee;\n  }\n\n  // Mettre à jour un employé\n  async update(id: string, updateData: Partial\u003cCreateEmployeeDto\u003e): Promise\u003cEmployee\u003e {\n    const employee \u003d await this.findOne(id);\n\n    if (updateData.startTime \u0026\u0026 updateData.endTime \u0026\u0026 updateData.startTime \u003e\u003d updateData.endTime) {\n      throw new BadRequestException(\u0027Start time must be before end time\u0027);\n    }\n\n    await this.employeeRepository.update({ _id: new ObjectId(id) }, updateData);\n    return this.findOne(id); // retourne l’employé mis à jour\n  }\n\n  // Supprimer un employé\n  async remove(id: string): Promise\u003cvoid\u003e {\n    const result \u003d await this.employeeRepository.delete({ _id: new ObjectId(id) });\n    if (result.affected \u003d\u003d\u003d 0) {\n      throw new NotFoundException(`Employee with ID ${id} not found`);\n    }\n  }\n\n  // Calculer le nombre d’heures travaillées\n  async calculateWorkedHours(id: string): Promise\u003cnumber\u003e {\n    const employee \u003d await this.findOne(id);\n    const diffMs \u003d employee.endTime.getTime() - employee.startTime.getTime();\n    return diffMs / (1000 * 60 * 60); // conversion en heures\n  }\n\n  // Calculer le salaire\n  async calculateSalary(id: string): Promise\u003cnumber\u003e {\n    const hours \u003d await this.calculateWorkedHours(id);\n    const employee \u003d await this.findOne(id);\n    return hours * employee.hourlyRate;\n  }\n\n  // Calculer l’impôt à payer\n  async calculateTax(id: string): Promise\u003cnumber\u003e {\n    const salary \u003d await this.calculateSalary(id);\n    return salary * 0.09; // 9% d’impôt\n  }\n}\n",
+      "aiProbability": 90,
+      "aiTool": "AI Assistant",
+      "detectionMethod": "REALTIME_SPEED_ANALYSIS",
+      "lineCount": 76
+    },
+    {
+      "filePath": "C:/Users/lenovo/test-nest-projet/src/employee/employee.controller.ts",
+      "timestamp": 1766053607786,
+      "startOffset": 8,
+      "endOffset": 752,
+      "codeContent": "\n  Controller,\n  Get,\n  Post,\n  Put,\n  Delete,\n  Param,\n  Body,\n} from \u0027@nestjs/common\u0027;\nimport { EmployeeService } from \u0027./employee.service\u0027;\nimport { CreateEmployeeDto } from \u0027./dto/create-employee.dto\u0027;\n\n@Controller(\u0027employee\u0027)\nexport class EmployeeController {\n  constructor(private readonly employeeService: EmployeeService) {}\n\n  @Post()\n  create(@Body() createEmployeeDto: CreateEmployeeDto) {\n    return this.employeeService.create(createEmployeeDto);\n  }\n\n  @Get()\n  findAll() {\n    return this.employeeService.findAll();\n  }\n\n  @Get(\u0027:id\u0027)\n  findOne(@Param(\u0027id\u0027) id: string) {\n    return this.employeeService.findOne(id);\n  }\n\n  @Put(\u0027:id\u0027)\n  update(\n    @Param(\u0027id\u0027) id: string,\n    @Body() updateData: Partial\u003cCreateEmployeeDto\u003e,\n  ",
+      "aiProbability": 90,
+      "aiTool": "AI Assistant",
+      "detectionMethod": "REALTIME_SPEED_ANALYSIS",
+      "lineCount": 36
+    },
+    {
+      "filePath": "/employee.entity.ts",
+      "timestamp": 1766053903430,
+      "startOffset": 152,
+      "endOffset": 172,
+      "codeContent": "IntellijIdeaRulezzz ",
+      "aiProbability": 90,
+      "aiTool": "AI Assistant",
+      "detectionMethod": "REALTIME_SPEED_ANALYSIS",
+      "lineCount": 1
+    },
+    {
+      "filePath": "C:/Users/lenovo/test-nest-projet/src/employee/entities/employee.entity.ts",
+      "timestamp": 1766053933865,
+      "startOffset": 151,
+      "endOffset": 408,
+      "codeContent": "_id: ObjectId; // \u003c-- obligatoire pour MongoDB\n\n  @Column()\n  startTime: Date;\n\n  @Column()\n  endTime: Date;\n\n  @Column()\n  hourlyRate: number;\n\n  // facultatif : transformer _id en id pour le JSON\n  get id(): string {\n    return this._id.toHexString();\n  }",
+      "aiProbability": 95,
+      "aiTool": "AI Assistant",
+      "detectionMethod": "REALTIME_SPEED_ANALYSIS",
+      "lineCount": 15
+    },
+    {
+      "filePath": "C:/Users/lenovo/test-nest-projet/src/employee/employee.service.ts",
+      "timestamp": 1766054031812,
+      "startOffset": 8,
+      "endOffset": 1852,
+      "codeContent": "\n  Injectable,\n  BadRequestException,\n  NotFoundException,\n} from \u0027@nestjs/common\u0027;\nimport { InjectRepository } from \u0027@nestjs/typeorm\u0027;\nimport { Repository } from \u0027typeorm\u0027;\nimport { Employee } from \u0027./entities/employee.entity\u0027;\nimport { CreateEmployeeDto } from \u0027./dto/create-employee.dto\u0027;\nimport { ObjectId } from \u0027mongodb\u0027;\n\n@Injectable()\nexport class EmployeeService {\n  constructor(\n    @InjectRepository(Employee)\n    private readonly employeeRepository: Repository\u003cEmployee\u003e,\n  ) {}\n\n  async create(createEmployeeDto: CreateEmployeeDto): Promise\u003cEmployee\u003e {\n    if (createEmployeeDto.startTime \u003e\u003d createEmployeeDto.endTime) {\n      throw new BadRequestException(\u0027Start time must be before end time\u0027);\n    }\n    const employee \u003d this.employeeRepository.create(createEmployeeDto);\n    return this.employeeRepository.save(employee);\n  }\n\n  findAll(): Promise\u003cEmployee[]\u003e {\n    return this.employeeRepository.find();\n  }\n\n  async findOne(id: string): Promise\u003cEmployee\u003e {\n    const employee \u003d await this.employeeRepository.findOne({\n      where: { _id: new ObjectId(id) },\n    });\n    if (!employee)\n      throw new NotFoundException(`Employee with ID ${id} not found`);\n    return employee;\n  }\n\n  async update(\n    id: string,\n    updateData: Partial\u003cCreateEmployeeDto\u003e,\n  ): Promise\u003cEmployee\u003e {\n    const employee \u003d await this.findOne(id);\n\n    if (\n      updateData.startTime \u0026\u0026\n      updateData.endTime \u0026\u0026\n      updateData.startTime \u003e\u003d updateData.endTime\n    ) {\n      throw new BadRequestException(\u0027Start time must be before end time\u0027);\n    }\n\n    await this.employeeRepository.update({ _id: new ObjectId(id) }, updateData);\n\n    return this.findOne(id);\n  }\n\n  async remove(id: string): Promise\u003cvoid\u003e {\n    const result \u003d await this.employeeRepository.delete({\n      _id: new ObjectId(id),\n    });\n    if (result.affected \u003d\u003d\u003d 0)\n     ",
+      "aiProbability": 90,
+      "aiTool": "AI Assistant",
+      "detectionMethod": "REALTIME_SPEED_ANALYSIS",
+      "lineCount": 64
+    }
+  ],
+  "toolStats": {
+    "AI Assistant": {
+      "usageCount": 16,
+      "totalLines": 448
+    }
+  }
+}
